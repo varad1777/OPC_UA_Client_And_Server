@@ -1,0 +1,11 @@
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\bin\Debug\net8.0\OpcUa.Domain.deps.json
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\bin\Debug\net8.0\OpcUa.Domain.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\bin\Debug\net8.0\OpcUa.Domain.pdb
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.AssemblyInfoInputs.cache
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.AssemblyInfo.cs
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\refint\OpcUa.Domain.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.pdb
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\ref\OpcUa.Domain.dll

@@ -1,0 +1,17 @@
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\bin\Debug\net8.0\OpcUa.Infrastructure.deps.json
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\bin\Debug\net8.0\OpcUa.Infrastructure.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\bin\Debug\net8.0\OpcUa.Infrastructure.pdb
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\bin\Debug\net8.0\OpcUa.Application.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\bin\Debug\net8.0\OpcUa.Domain.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\bin\Debug\net8.0\OpcUa.Domain.pdb
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\bin\Debug\net8.0\OpcUa.Application.pdb
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.Infrastructure.AssemblyInfo.cs
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.In.FEDAC533.Up2Date
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.Infrastructure.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\refint\OpcUa.Infrastructure.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\OpcUa.Infrastructure.pdb
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Infrastructure\obj\Debug\net8.0\ref\OpcUa.Infrastructure.dll
