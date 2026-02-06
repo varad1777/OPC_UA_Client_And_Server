@@ -13,3 +13,4 @@ C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Applic
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Application\obj\Debug\net8.0\refint\OpcUa.Application.dll
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Application\obj\Debug\net8.0\OpcUa.Application.pdb
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Application\obj\Debug\net8.0\ref\OpcUa.Application.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Application\obj\Debug\net8.0\OpcUa.Application.sourcelink.json

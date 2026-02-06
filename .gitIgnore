@@ -1,0 +1,11 @@
+# Environment file
+.env
+
+# PKI folder (all subfolders and files)
+**/pki
+
+# Logs folder (all subfolders and files)
+**/logs
+
+# Build output
+**/bin

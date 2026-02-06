@@ -9,3 +9,4 @@ C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\refint\OpcUa.Domain.dll
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.pdb
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\ref\OpcUa.Domain.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Domain\obj\Debug\net8.0\OpcUa.Domain.sourcelink.json
