@@ -6,17 +6,19 @@ internal class Program
 {
     static async Task Main()
     {
+
+        GatewayDiscoveryService.Start(9000);
+
         var application = new ApplicationInstance
         {
-            ApplicationName = "OPC UA Simulator",
+            ApplicationName = "TMind Edge Gateway",
             ApplicationType = ApplicationType.Server
         };
 
         var config = new ApplicationConfiguration
         {
-            ApplicationName = "OPC UA Simulator",
+            ApplicationName = "TMind Edge Gateway",
             ApplicationType = ApplicationType.Server,
-            
 
             SecurityConfiguration = new SecurityConfiguration
             {
@@ -24,7 +26,7 @@ internal class Program
                 {
                     StoreType = "Directory",
                     StorePath = "pki/own",
-                    SubjectName = "CN=OPC UA Simulator"
+                    SubjectName = "CN=TMind Edge Gateway"
                 },
                 TrustedPeerCertificates = new CertificateTrustList
                 {
@@ -43,7 +45,7 @@ internal class Program
             {
                 BaseAddresses =
                 {
-                    "opc.tcp://localhost:4840/Simulator"
+                    "opc.tcp://localhost:4840/TMindGateway"
                 }
             },
 
@@ -51,26 +53,18 @@ internal class Program
             TraceConfiguration = new TraceConfiguration()
         };
 
-        // 🔑 IMPORTANT: bind config FIRST
         await config.Validate(ApplicationType.Server);
         application.ApplicationConfiguration = config;
 
-        // 🔑 CORRECT overload — NO XML loading
-        bool certOk = await application.CheckApplicationInstanceCertificate(
-            silent: true,
-            minimumKeySize: 2048
-        );
-
+        bool certOk = await application.CheckApplicationInstanceCertificate(true, 2048);
         if (!certOk)
-        {
-            throw new Exception("Application instance certificate invalid or missing");
-        }
+            throw new Exception("Certificate invalid");
 
         await application.Start(new SimulatorServer());
 
-        Console.WriteLine("✅ OPC UA Simulator running");
-        Console.WriteLine("📡 Endpoint: opc.tcp://localhost:4840/Simulator");
-        Console.WriteLine("📁 Certificates stored in ./pki");
+        Console.WriteLine("✅ TMind OPC UA Gateway Running");
+        Console.WriteLine("📡 OPC UA Endpoint: opc.tcp://localhost:4840/TMindGateway");
+        Console.WriteLine("📡 TCP Server Port: 9000");
         Console.WriteLine("Press ENTER to stop...");
         Console.ReadLine();
     }

@@ -125,12 +125,17 @@ namespace OpcUa.Infrastructure.OPC
                  // loading the trust rules in the certificate validator
                  // this line required because, in OPC UA the server also send the certificate to client for mutual authentication
                  // and this line update the validator with trust rules so that client can verify the server certificate
+                 //// this line basically, used to load the trusted certificates from the trusted store and add them to the certificate validator, so that when server send its certificate, client can check that certificate against the trusted certificates and decide whether to trust the server or not
                     await config.CertificateValidator.Update(config);
 
                     // choose which server endpoint to use, and true means secure endpoint and 15000 is timeout in ms
 
+                    //// this line basically used to select the endpoint from the server, because server can have multiple endpoints with different security policies and different transport protocols, so client need to select which endpoint to use for connection, and in this line we are selecting the secure endpoint with a timeout of 15 seconds 
+                    /// 
+                    /// // basically it gives policies , model like (basic256sha256 , and model sign and encrypt) and also transport protocol like opc ua tcp or https etc, so client can select the endpoint based on its requirement, in our case we want to select secure endpoint with opc ua tcp protocol
                     var selectedEndpoint =  CoreClientUtils.SelectEndpoint(serverUrl, true, 15000);
-                    // true means -> Data encrypted & signed
+                    // true means -> select only secure endpoints, if false then it will select both secure and non secure endpoints, but we want to select only secure endpoints because we want to have secure communication between client and server
+                    // 15000 means -> if server does not respond within 15 seconds then throw timeout
                     
                     // now getting config and creating the configured endpoint
                     var endpointConfiguration = EndpointConfiguration.Create(config);
@@ -149,10 +154,11 @@ namespace OpcUa.Infrastructure.OPC
                     //_session is now your live connection to the server — you can read/write/subscribe after this.
                     _session = await Session.Create(
                         config, // our application configuration
-                        configuredEndpoint, // server endpoint we selected
+                        configuredEndpoint, // the configured endpoint we want to connect to
                         false, // do not update the endppoint, if true client will ask the server to update endpoint 
                         "OpcUaWebApiClientSession", // just the session name
                         60000, // session timeout in ms
+                        // new UserIdentity("varad1777","Varad@123"), // username and password, currently we are using anonymous user, but if your server require username and password then you can use this line and comment the below line
                         new UserIdentity(), // currently anonymous user
                         null
                     );
@@ -169,6 +175,9 @@ namespace OpcUa.Infrastructure.OPC
      
      
      
+       
+       
+       
         public async Task<object?> ReadNodeAsync(string nodeId, CancellationToken ct = default)
                 {
                     if (_session == null)

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OpcUa.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+21961aecbb91411dc102311c8f441eb23abc8a62")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6c238cab436fbdba6d1ed310f1089fc96f6deca")]
 [assembly: System.Reflection.AssemblyProductAttribute("OpcUa.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OpcUa.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

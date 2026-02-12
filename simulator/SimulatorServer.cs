@@ -1,5 +1,5 @@
-using Opc.Ua.Server;
 using Opc.Ua;
+using Opc.Ua.Server;
 
 public sealed class SimulatorServer : StandardServer
 {

@@ -457,8 +457,7 @@
       },
       "Microsoft.Net.Http.Headers/2.3.0": {
         "dependencies": {
-          "Microsoft.Extensions.Primitives": "10.0.2",
-          "System.Buffers": "4.6.0"
+          "Microsoft.Extensions.Primitives": "10.0.2"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.Net.Http.Headers.dll": {
@@ -568,9 +567,6 @@
         }
       },
       "OPCFoundation.NetStandard.Opc.Ua.Security.Certificates/1.5.374.118": {
-        "dependencies": {
-          "System.Formats.Asn1": "8.0.1"
-        },
         "runtime": {
           "lib/net8.0/Opc.Ua.Security.Certificates.dll": {
             "assemblyVersion": "1.5.374.0",
@@ -598,7 +594,6 @@
           }
         }
       },
-      "System.Buffers/4.6.0": {},
       "System.Collections.Immutable/9.0.1": {
         "runtime": {
           "lib/net8.0/System.Collections.Immutable.dll": {
@@ -649,7 +644,6 @@
           }
         }
       },
-      "System.Formats.Asn1/8.0.1": {},
       "System.IO.Pipelines/10.0.2": {
         "runtime": {
           "lib/net8.0/System.IO.Pipelines.dll": {
@@ -1040,13 +1034,6 @@
       "path": "restsharp/112.1.0",
       "hashPath": "restsharp.112.1.0.nupkg.sha512"
     },
-    "System.Buffers/4.6.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-lN6tZi7Q46zFzAbRYXTIvfXcyvQQgxnY7Xm6C6xQ9784dEL1amjM6S6Iw4ZpsvesAKnRVsM4scrDQaDqSClkjA==",
-      "path": "system.buffers/4.6.0",
-      "hashPath": "system.buffers.4.6.0.nupkg.sha512"
-    },
     "System.Collections.Immutable/9.0.1": {
       "type": "package",
       "serviceable": true,
@@ -1074,13 +1061,6 @@
       "sha512": "sha512-TJPpTLF5MFPobq09c9BQ5X8QuviQfsKvH0Jbm7MkGylGvfIdRqJQLZDPC5sMRFkk9aZhmgir1NJKekip2NxfaA==",
       "path": "system.diagnostics.eventlog/10.0.2",
       "hashPath": "system.diagnostics.eventlog.10.0.2.nupkg.sha512"
-    },
-    "System.Formats.Asn1/8.0.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-XqKba7Mm/koKSjKMfW82olQdmfbI5yqeoLV/tidRp7fbh5rmHAQ5raDI/7SU0swTzv+jgqtUGkzmFxuUg0it1A==",
-      "path": "system.formats.asn1/8.0.1",
-      "hashPath": "system.formats.asn1.8.0.1.nupkg.sha512"
     },
     "System.IO.Pipelines/10.0.2": {
       "type": "package",

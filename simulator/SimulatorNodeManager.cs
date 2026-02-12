@@ -1,23 +1,21 @@
 using Opc.Ua;
 using Opc.Ua.Server;
-using System;
-using System.Collections.Generic;
-using System.Timers;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
 
 public sealed class SimulatorNodeManager : CustomNodeManager2
 {
     private BaseDataVariableState _voltage = null!;
     private BaseDataVariableState _temperature = null!;
-    private BaseDataVariableState _rpm = null!;
-    private double _angle;
 
-    // REQUIRED to store external references
     private IDictionary<NodeId, IList<IReference>> _externalReferences = null!;
 
     public SimulatorNodeManager(
         IServerInternal server,
         ApplicationConfiguration configuration)
-        : base(server, configuration, "http://wonderbiz/simulator/")
+        : base(server, configuration, "http://tmind/gateway/")
     {
         SystemContext.NodeIdFactory = this;
     }
@@ -25,39 +23,20 @@ public sealed class SimulatorNodeManager : CustomNodeManager2
     public override void CreateAddressSpace(
         IDictionary<NodeId, IList<IReference>> externalReferences)
     {
-        // 🔑 Save for later use
         _externalReferences = externalReferences;
 
         var objects = ObjectIds.ObjectsFolder;
 
-        // ─── Plant ──────────────────────────────
-        var plant = CreateFolder(
-            objects,
-            "MUMBAI_PLANT",
-            "Plant=MUMBAI_PLANT"
-        );
+        var plant = CreateFolder(objects, "MUMBAI_PLANT", "Plant=MUMBAI_PLANT");
+        var line = CreateFolder(plant.NodeId, "ASSEMBLY_01", "Plant=MUMBAI_PLANT/Line=ASSEMBLY_01");
+        var machine = CreateFolder(line.NodeId, "CNC_02", "Plant=MUMBAI_PLANT/Line=ASSEMBLY_01/Machine=CNC_02");
 
-        // ─── Line ───────────────────────────────
-        var line = CreateFolder(
-            plant.NodeId,
-            "ASSEMBLY_01",
-            "Plant=MUMBAI_PLANT/Line=ASSEMBLY_01"
-        );
-
-        // ─── Machine ────────────────────────────
-        var machine = CreateFolder(
-            line.NodeId,
-            "CNC_02",
-            "Plant=MUMBAI_PLANT/Line=ASSEMBLY_01/Machine=CNC_02"
-        );
-
-        // ─── Signals ────────────────────────────
         _voltage = CreateVariable(
             machine,
             "VOLTAGE",
             "Plant=MUMBAI_PLANT/Line=ASSEMBLY_01/Machine=CNC_02/Signal=VOLTAGE",
             DataTypeIds.Double,
-            415.0
+            0.0
         );
 
         _temperature = CreateVariable(
@@ -65,59 +44,86 @@ public sealed class SimulatorNodeManager : CustomNodeManager2
             "TEMP",
             "Plant=MUMBAI_PLANT/Line=ASSEMBLY_01/Machine=CNC_02/Signal=TEMP",
             DataTypeIds.Double,
-            35.0
-        );
-
-        _rpm = CreateVariable(
-            machine,
-            "RPM",
-            "Plant=MUMBAI_PLANT/Line=ASSEMBLY_01/Machine=CNC_02/Signal=RPM",
-            DataTypeIds.Double,
             0.0
         );
 
-        StartSimulation();
+        StartTcpServer();
     }
 
-    // ─────────────────────────────────────────────
-    // Simulation
-    // ─────────────────────────────────────────────
-    private void StartSimulation()
-{
-    var timer = new System.Timers.Timer(1000);
-    timer.Elapsed += (_, _) =>
+    // ───────────────── TCP SERVER ─────────────────
+
+    private void StartTcpServer()
     {
-        // ─── Generate fluctuating values within your ranges ───
-        _voltage.Value = 22 + Random.Shared.NextDouble() * (26 - 22);        // 22 - 26 V
-        _temperature.Value = 25 + Random.Shared.NextDouble() * (32 - 25);    // 25 - 32 °C
-        _rpm.Value = 100 + Random.Shared.NextDouble() * (600 - 100);         // 100 - 600 RPM
+        _ = Task.Run(async () =>
+        {
+            var listener = new TcpListener(IPAddress.Any, 9000);
+            listener.Start();
 
-        _angle += 0.1; // Optional: keep sine-based variation if you want smooth changes
+            Console.WriteLine("📡 TCP Gateway Listening on port 9000");
 
-        var now = DateTime.UtcNow;
+            while (true)
+            {
+                var client = await listener.AcceptTcpClientAsync();
+                Console.WriteLine($"🔌 ESP32 Connected: {client.Client.RemoteEndPoint}");
 
-        _voltage.Timestamp = now;
-        _temperature.Timestamp = now;
-        _rpm.Timestamp = now;
+                _ = Task.Run(() => HandleClient(client));
+            }
+        });
+    }
 
-        // Notify OPC UA clients / subscriptions
-        _voltage.ClearChangeMasks(SystemContext, false);
-        _temperature.ClearChangeMasks(SystemContext, false);
-        _rpm.ClearChangeMasks(SystemContext, false);
-    };
+    private async Task HandleClient(TcpClient client)
+    {
+        using var stream = client.GetStream();
+        byte[] buffer = new byte[1024];
 
-    timer.AutoReset = true;
-    timer.Start();
-}
+        while (true)
+        {
+            int bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length);
+            if (bytesRead == 0) break;
 
+            string payload = Encoding.UTF8.GetString(buffer, 0, bytesRead);
 
-    // ─────────────────────────────────────────────
-    // Helpers
-    // ─────────────────────────────────────────────
-    private FolderState CreateFolder(
-        NodeId parentId,
-        string browseName,
-        string nodeId)
+            foreach (var line in payload.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                ProcessIncomingData(line.Trim());
+            }
+        }
+
+        Console.WriteLine("❌ ESP32 Disconnected");
+    }
+
+    private void ProcessIncomingData(string json)
+    {
+        try
+        {
+            var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+
+            double voltage = root.GetProperty("ns=2;s=Plant=MUMBAI_PLANT/Line=ASSEMBLY_01/Machine=CNC_02/Signal=VOLTAGE").GetDouble();
+            double temperature = root.GetProperty("ns=2;s=Plant=MUMBAI_PLANT/Line=ASSEMBLY_01/Machine=CNC_02/Signal=TEMP").GetDouble();
+
+            var now = DateTime.UtcNow;
+
+            _voltage.Value = voltage;
+            _temperature.Value = temperature;
+
+            _voltage.Timestamp = now;
+            _temperature.Timestamp = now;
+
+            _voltage.ClearChangeMasks(SystemContext, false);
+            _temperature.ClearChangeMasks(SystemContext, false);
+
+            Console.WriteLine($"⚡ OPC UA Updated → V={voltage:F2}V | T={temperature:F2}°C");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("⚠ TCP Payload Error: " + ex.Message);
+        }
+    }
+
+    // ───────────────── OPC UA HELPERS ─────────────────
+
+    private FolderState CreateFolder(NodeId parentId, string browseName, string nodeId)
     {
         var folder = new FolderState(null)
         {
@@ -129,7 +135,6 @@ public sealed class SimulatorNodeManager : CustomNodeManager2
 
         AddPredefinedNode(SystemContext, folder);
 
-        // Parent → Child
         folder.AddReference(ReferenceTypeIds.Organizes, true, parentId);
 
         if (!_externalReferences.TryGetValue(parentId, out var refs))
@@ -141,8 +146,7 @@ public sealed class SimulatorNodeManager : CustomNodeManager2
         refs.Add(new NodeStateReference(
             ReferenceTypeIds.Organizes,
             false,
-            folder.NodeId
-        ));
+            folder.NodeId));
 
         return folder;
     }

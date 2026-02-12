@@ -106,3 +106,4 @@ C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Presen
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Presentation\obj\Debug\net8.0\OpcUa.Presentation.pdb
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Presentation\obj\Debug\net8.0\OpcUa.Presentation.genruntimeconfig.cache
 C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Presentation\obj\Debug\net8.0\ref\OpcUa.Presentation.dll
+C:\Users\Varad Dhumale\Desktop\data\OPC_UA_Complete\OpcUaWebApi\src\OpcUa.Presentation\obj\Debug\net8.0\swae.build.ex.cache
