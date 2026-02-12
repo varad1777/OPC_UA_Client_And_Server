@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OpcUaSimulator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6c238cab436fbdba6d1ed310f1089fc96f6deca")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+050bd0e54566c151bc1c7e5a5d55ae220cff7187")]
 [assembly: System.Reflection.AssemblyProductAttribute("OpcUaSimulator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OpcUaSimulator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

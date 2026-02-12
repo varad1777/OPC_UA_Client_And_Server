@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Net.NetworkInformation;
 using System.Text;
 
 public static class GatewayDiscoveryService
@@ -20,26 +21,35 @@ public static class GatewayDiscoveryService
 
                 if (msg == "WHO_IS_GATEWAY?")
                 {
-                    string ip = GetLocalIPAddress();
+                    string ip = GetWifiIPAddress();
+                    if (ip == null) continue;
+
                     string reply = $"I_AM_GATEWAY:{ip}:{tcpPort}";
 
                     byte[] resp = Encoding.UTF8.GetBytes(reply);
                     udp.Send(resp, resp.Length, ep);
 
-                    Console.WriteLine($"📣 Discovery reply sent to {ep.Address}");
+                    Console.WriteLine($"📣 Discovery reply sent: {reply} → {ep.Address}");
                 }
             }
         });
     }
 
-    private static string GetLocalIPAddress()
+    private static string GetWifiIPAddress()
     {
-        foreach (var ip in Dns.GetHostEntry(Dns.GetHostName()).AddressList)
+        foreach (var ni in NetworkInterface.GetAllNetworkInterfaces())
         {
-            if (ip.AddressFamily == AddressFamily.InterNetwork)
-                return ip.ToString();
+            if (ni.NetworkInterfaceType == NetworkInterfaceType.Wireless80211 &&
+                ni.OperationalStatus == OperationalStatus.Up)
+            {
+                foreach (var addr in ni.GetIPProperties().UnicastAddresses)
+                {
+                    if (addr.Address.AddressFamily == AddressFamily.InterNetwork)
+                        return addr.Address.ToString();
+                }
+            }
         }
 
-        return "127.0.0.1";
+        return null;
     }
 }
